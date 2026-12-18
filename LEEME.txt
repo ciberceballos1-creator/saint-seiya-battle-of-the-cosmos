@@ -1,0 +1,10 @@
+SAINT SEIYA: BATTLE OF THE COSMOS
+Proyecto inicial para compilar desde GitHub Actions.
+
+1. Sube TODO el contenido de este ZIP al repositorio (incluida la carpeta .github).
+2. En GitHub abre Actions.
+3. Selecciona "Build Android APK" y pulsa Run workflow.
+4. Al terminar, descarga el artefacto saint-seiya-debug-apk.
+5. Para Windows, ejecuta "Build Windows EXE" y descarga saint-seiya-windows.
+
+Nota: el APK generado es una versión de prueba (debug). El juego es un prototipo original con gráficos provisionales y personajes inspirados en el universo de caballeros; no incluye sprites oficiales.

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Saint Seiya: Battle of the Cosmos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#080d2b,#241044);color:#fff;font-family:Arial;text-align:center;touch-action:manipulation}
+h1{font-size:clamp(22px,5vw,38px);margin:12px 6px;color:#ffe58a;text-shadow:0 2px 8px #f60}
+#game{max-width:900px;margin:auto;padding:10px}.arena{height:310px;max-height:45vh;min-height:230px;position:relative;overflow:hidden;border:3px solid #d6b66a;border-radius:12px;background:linear-gradient(#182b61 0 55%,#8b526c 56% 70%,#28233e 71%)}
+.fighter{position:absolute;bottom:20px;width:90px;height:170px;font-size:72px;filter:drop-shadow(0 0 10px #7cf)}#p1{left:15%}#p2{right:15%;filter:drop-shadow(0 0 10px #f77);transform:scaleX(-1)}
+.hud{display:flex;gap:8px;justify-content:space-between;margin:8px 0}.bar{height:14px;background:#444;border:1px solid #fff;border-radius:10px;overflow:hidden;flex:1}.fill{height:100%;background:linear-gradient(90deg,#19d66d,#d9ed54);width:100%}
+button{background:#d8b65c;border:0;border-radius:9px;padding:12px 15px;margin:5px;font-weight:bold;color:#20152c;font-size:15px}
+.controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.controls div{flex:1;min-width:130px}#msg{min-height:24px;color:#ffe58a;font-weight:bold}
+select{padding:9px;border-radius:8px;margin:5px}
+</style></head><body><div id="game"><h1>SAINT SEIYA: BATTLE OF THE COSMOS</h1>
+<div><label>Tu caballero: </label><select id="hero"><option>Seiya de Pegaso</option><option>Shiryu de Dragón</option><option>Hyoga de Cisne</option><option>Shun de Andrómeda</option><option>Ikki de Fénix</option><option>Aiolia de Leo</option><option>Shaka de Virgo</option><option>Milo de Escorpio</option><option>Mu de Aries</option></select><button onclick="start()">COMENZAR ARCADE</button></div>
+<div class="hud"><div class="bar"><div id="hp1" class="fill"></div></div><div class="bar"><div id="hp2" class="fill"></div></div></div>
+<div class="arena"><div id="p1" class="fighter">🛡️</div><div id="p2" class="fighter">⚔️</div></div><p id="msg">Elige a tu caballero y comienza la batalla.</p>
+<div class="controls"><div><button onclick="hit('golpe')">GOLPE</button><button onclick="hit('patada')">PATADA</button></div><div><button onclick="hit('cosmos')">¡PODER COSMO!</button><button onclick="hit('defensa')">DEFENDER</button></div></div>
+<p>Controles de teclado: A = golpe · S = patada · D = poder cosmos · F = defensa</p>
+</div><script>
+let a=100,b=100,playing=false,guard=false;const $=id=>document.getElementById(id);
+function start(){a=b=100;playing=true;$('hp1').style.width=$('hp2').style.width='100%';$('msg').textContent=$('hero').value+' entra al combate. ¡Que arda tu cosmos!';$('p1').textContent='🛡️';$('p2').textContent='⚔️'}
+function hit(type){if(!playing){$('msg').textContent='Pulsa COMENZAR ARCADE primero.';return}if(type==='defensa'){guard=true;$('msg').textContent='¡Defensa cosmo activada!';setTimeout(()=>guard=false,900);return}
+let damage=type==='cosmos'?22:type==='patada'?13:9;b=Math.max(0,b-damage);$('hp2').style.width=b+'%';$('msg').textContent=type==='cosmos'?'¡METEOROS DE PEGASO!':type==='patada'?'¡Patada!':'¡Golpe directo!';
+if(b<=0){playing=false;$('msg').textContent='¡VICTORIA! Has superado el combate.';return}
+setTimeout(()=>{if(!playing)return;let d=guard?3:Math.floor(7+Math.random()*10);a=Math.max(0,a-d);$('hp1').style.width=a+'%';$('msg').textContent=guard?'Bloqueaste parte del ataque enemigo.':'¡El rival contraataca!';if(a<=0){playing=false;$('msg').textContent='Derrota. ¡Vuelve a encender tu cosmos!'}},500)}
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='a')hit('golpe');if(e.key.toLowerCase()==='s')hit('patada');if(e.key.toLowerCase()==='d')hit('cosmos');if(e.key.toLowerCase()==='f')hit('defensa')});
+</script></body></html>

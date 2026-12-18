@@ -1,0 +1,1 @@
+const {app,BrowserWindow}=require('electron');const path=require('path');function create(){const w=new BrowserWindow({width:1000,height:720,webPreferences:{contextIsolation:true}});w.loadFile(path.join(__dirname,'../www/index.html'));}app.whenReady().then(create);
